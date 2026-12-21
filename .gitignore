@@ -10,3 +10,4 @@ phpunit.xml
 .phpstan.cache/
 .phpcs.cache
 .phpmd.result-cache.php
+/.claude/settings.local.json
