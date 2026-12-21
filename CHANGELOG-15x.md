@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file.
 
 ## [unreleased](https://github.com/dejwCake/laravel-queue-rabbitmq/compare/v15.1.0...v15)
+## [15.2.0]
+- Support PHP 8.6: CI runs the test suite on PHP 8.1–8.6, phpstan analyses up to PHP 8.6 and the development containers default to PHP 8.6.
+- CI: tests run against RabbitMQ 3.8 and 4.4. The development `rabbitmq` container defaults to 4.4 (`RABBITMQ_VERSION` selects another) and configures TLS by a config file, as RabbitMQ 3.9+ no longer accepts the `RABBITMQ_SSL_*` variables.
+- Dev: the `app` image installs `mbstring` where the PHP image no longer bundles it (PHP 8.6+); GitHub Actions use `actions/checkout@v7`.
+- Dev: dropped the `laravel/framework` `^9.0` and `orchestra/testbench` `^7.0` dev constraints, which could never install next to `illuminate/queue` `^10.0`.
 ## [15.1.0]
 Behaviour changes — check your process manager (Supervisor, systemd, Kubernetes) restart and alerting rules:
 - `rabbitmq:consume` now exits with the worker's exit code like `queue:work` does, e.g. `12` when the memory limit is hit. It used to always exit with `0`.

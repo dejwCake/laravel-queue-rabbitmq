@@ -1,11 +1,11 @@
 services:
   php:
-    image: dejwcake/php8.5:1
+    image: dejwcake/php8.6:1
     volumes:
       - .:/var/www/html:delegated
 
   php-qa:
-    image: dejwcake/phpqa8.5:1
+    image: dejwcake/phpqa8.6:1
     volumes:
       - .:/var/www/html:delegated
 
@@ -14,7 +14,7 @@ services:
       context: .
       dockerfile: .docker/app/Dockerfile
       args:
-        PHP_VERSION: ${PHP_VERSION:-8.5}
+        PHP_VERSION: ${PHP_VERSION:-8.6}
     environment:
       HOST: rabbitmq
       PORT: 5672
@@ -27,17 +27,13 @@ services:
       - rabbitmq
 
   rabbitmq:
-    image: rabbitmq:3.8
+    image: rabbitmq:${RABBITMQ_VERSION:-4.4}
     environment:
       RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASSWORD: guest
       RABBITMQ_DEFAULT_VHOST: /
-      RABBITMQ_SSL_CACERTFILE: /rootCA.pem
-      RABBITMQ_SSL_CERTFILE: /rootCA.pem
-      RABBITMQ_SSL_KEYFILE: /rootCA.key
-      RABBITMQ_SSL_VERIFY: verify_none
-      RABBITMQ_SSL_FAIL_IF_NO_PEER_CERT: "false"
     volumes:
+      - "./tests/files/rabbitmq.conf:/etc/rabbitmq/conf.d/90-ssl.conf:ro"
       - "./tests/files/rootCA.pem:/rootCA.pem:ro"
       - "./tests/files/rootCA.key:/rootCA.key:ro"
     ports:
@@ -45,17 +41,13 @@ services:
       - "5672:5672"
 
   rabbitmq-management:
-    image: rabbitmq:management
+    image: rabbitmq:${RABBITMQ_VERSION:-4.4}-management
     environment:
       RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASSWORD: guest
       RABBITMQ_DEFAULT_VHOST: /
-      RABBITMQ_MANAGEMENT_SSL_CACERTFILE: /rootCA.pem
-      RABBITMQ_MANAGEMENT_SSL_CERTFILE: /rootCA.pem
-      RABBITMQ_MANAGEMENT_SSL_KEYFILE: /rootCA.key
-      RABBITMQ_MANAGEMENT_SSL_VERIFY: verify_none
-      RABBITMQ_MANAGEMENT_SSL_FAIL_IF_NO_PEER_CERT: "false"
     volumes:
+      - "./tests/files/rabbitmq-management.conf:/etc/rabbitmq/conf.d/90-ssl-management.conf:ro"
       - "./tests/files/rootCA.pem:/rootCA.pem:ro"
       - "./tests/files/rootCA.key:/rootCA.key:ro"
     ports:

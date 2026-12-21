@@ -11,10 +11,12 @@ Only the latest major version (`15`) receives new features and bug fixes. It sup
 
 | Laravel | PHP       |
 |---------|-----------|
-| 10      | 8.1 – 8.5 |
-| 11      | 8.2 – 8.5 |
-| 12      | 8.2 – 8.5 |
-| 13      | 8.3 – 8.5 |
+| 10      | 8.1 – 8.6 |
+| 11      | 8.2 – 8.6 |
+| 12      | 8.2 – 8.6 |
+| 13      | 8.3 – 8.6 |
+
+It is tested against RabbitMQ 3.8 and 4.4.
 
 ## Installation
 
@@ -599,9 +601,14 @@ Start the containers (RabbitMQ is required by the functional tests):
 docker compose up -d --build app rabbitmq
 ```
 
-Use another PHP version (8.1–8.5):
+Use another PHP version (8.1–8.6):
 ```shell
 PHP_VERSION=8.3 docker compose up -d --build app rabbitmq
+```
+
+Use another RabbitMQ version (3.8 or 4.4, the default):
+```shell
+RABBITMQ_VERSION=3.8 docker compose up -d --build app rabbitmq
 ```
 
 ### Composer

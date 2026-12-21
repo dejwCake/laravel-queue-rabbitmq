@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Install dependencies
         run: >-
@@ -39,7 +39,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Install dependencies
         run: >-
@@ -55,7 +55,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Install dependencies
         run: >-
@@ -70,7 +70,7 @@ jobs:
           exit $status
 
   tests:
-    name: 'PHP ${{ matrix.php }} - Laravel: ${{ matrix.laravel }} - ${{ matrix.stability }}'
+    name: 'PHP ${{ matrix.php }} - Laravel: ${{ matrix.laravel }} - RabbitMQ: ${{ matrix.rabbitmq }} - ${{ matrix.stability }}'
     needs: [pint, qa, phpmd]
     runs-on: ubuntu-latest
     # A consumer that misreads the Worker hooks loops forever instead of failing.
@@ -79,12 +79,13 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        php: ['8.1', '8.2', '8.3', '8.4', '8.5']
+        php: ['8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
         stability: ['prefer-lowest', 'prefer-stable']
         # 13.17.* and 13.30.* pin the last releases before Worker::stopIfNecessary()
         # (13.18.0) and Worker::registerTimeoutHandler() (13.31.0) changed signature;
         # prefer-lowest on ^13.0 covers 13.0.0.
         laravel: ['^10.0', '^11.0', '^12.0', '13.17.*', '13.30.*', '^13.0']
+        rabbitmq: ['3.8', '4.4']
         exclude:
           - php: '8.1'
             laravel: '^11.0'
@@ -105,10 +106,11 @@ jobs:
 
     env:
       PHP_VERSION: ${{ matrix.php }}
+      RABBITMQ_VERSION: ${{ matrix.rabbitmq }}
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Start containers
         run: docker compose up -d --build app rabbitmq

@@ -44,8 +44,8 @@ A change is done when Pint, PHP compatibility, phpstan, phpmd and the test suite
 
 ## Code conventions
 
-- Supports PHP 8.1–8.5 and Laravel 10–13 at once. Code must run on PHP 8.1: no `readonly` classes,
-  no `#[Override]`, no typed class constants. CI runs the full PHP × Laravel matrix.
+- Supports PHP 8.1–8.6 and Laravel 10–13 at once. Code must run on PHP 8.1: no `readonly` classes,
+  no `#[Override]`, no typed class constants. CI runs the full PHP × Laravel × RabbitMQ (3.8, 4.4) matrix.
 - Style is Pint's `laravel` preset (`pint.json`), not the Craftable phpcs standard: string
   concatenation is `$a.'b'`, and files have no `declare(strict_types=1)`.
 - This is a public library that consumers extend (`Consumer`, `RabbitMQQueue`, `RabbitMQJob`, the
@@ -59,7 +59,9 @@ A change is done when Pint, PHP compatibility, phpstan, phpmd and the test suite
 
 ## Testing conventions
 
-- PHPUnit 10–13 + Orchestra Testbench, against a real RabbitMQ (`rabbitmq` service).
+- PHPUnit 10–13 + Orchestra Testbench, against a real RabbitMQ (`rabbitmq` service, version from
+  `RABBITMQ_VERSION`, default 4.4; CI also runs 3.8). Its TLS listener is configured by
+  `tests/files/rabbitmq.conf` — RabbitMQ 3.9+ refuses to start with the old `RABBITMQ_SSL_*` variables.
   `tests/Feature/` drives the queue through Laravel's queue API; `tests/Functional/` tests the
   package classes and the `rabbitmq:consume` command directly. `tests/Mocks/` holds test jobs.
 - A test that consumes must clean up: the connector closes the connection on `WorkerStopping`, so
