@@ -2,7 +2,6 @@
 
 All notable changes to this project will be documented in this file.
 
-## [unreleased](https://github.com/dejwCake/laravel-queue-rabbitmq/compare/v15.1.0...v15)
 ## [15.2.0]
 - Support PHP 8.6: CI runs the test suite on PHP 8.1–8.6, phpstan analyses up to PHP 8.6 and the development containers default to PHP 8.6.
 - CI: tests run against RabbitMQ 3.8 and 4.4. The development `rabbitmq` container defaults to 4.4 (`RABBITMQ_VERSION` selects another) and configures TLS by a config file, as RabbitMQ 3.9+ no longer accepts the `RABBITMQ_SSL_*` variables.
